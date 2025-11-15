@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tâches - Gestionnaire de Tâches</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Tâches</h1>
+    <p>Nombre total de tâches : <%= totalTasks %></p>
+  </header>
+  <nav>
+    <a href="/">Accueil</a>
+    <a href="/tasks">Tâches</a>
+    <a href="/about">À propos</a>
+    <a href="/contact">Contact</a>
+  </nav>
+  <main>
+    <h2>Liste des tâches</h2>
+    <ul>
+      <% tasks.forEach(task => { %>
+        <li>
+          <%= task.title %> - <% if (task.done) { %>Terminée<% } else { %>En cours<% } %>
+        </li>
+      <% }) %>
+    </ul>
+
+    <h2>Ajouter une nouvelle tâche</h2>
+    <form id="add-task-form">
+      <input type="text" id="task-title" placeholder="Titre de la tâche" required>
+      <button type="submit">Ajouter</button>
+    </form>
+  </main>
+
+  <script>
+    document.getElementById('add-task-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const title = document.getElementById('task-title').value;
+      if (title.trim() === '') return;
+
+      const response = await fetch('/api/tasks', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title })
+      });
+
+      if (response.ok) {
+        location.reload();
+      } else {
+        alert('Erreur lors de l\'ajout de la tâche');
+      }
+    });
+  </script>
+</body>
+</html>
